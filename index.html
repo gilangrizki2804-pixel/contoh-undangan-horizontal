@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Wedding of Jon &amp; Ranum — Undangan Flip Book</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand-tag">
+      <span class="dot"></span>
+      <span>The Wedding of Jon &amp; Ranum</span>
+    </div>
+    <div class="orientation-pill" id="orientationPill" aria-live="polite">
+      <span class="pill-icon" aria-hidden="true">▯</span>
+      <span id="orientationText">Bagian 1 • Sampul</span>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="book-perspective">
+      <div class="spread-book" id="spreadBook" role="region" aria-label="Undangan Flip Book Jon dan Ranum">
+        <div class="spread-shadow" aria-hidden="true"></div>
+        <div class="spread-spine-h" aria-hidden="true"></div>
+
+        <!-- TOP BASE: HALAMAN 2 (2.png Atas) -->
+        <div class="spread-slot spread-top" id="page2Slot">
+          <div class="crop-box crop-top">
+            <img src="assets/2.png" alt="Halaman 2 - Sambutan Undangan" class="img-half" draggable="false" />
+          </div>
+          <div class="page-overlay">
+            <div class="p2-content">
+              <p class="eyebrow" data-field="p2Eyebrow">WITH JOY IN OUR HEARTS</p>
+              <h2 class="serif-title" data-field="p2Title">Jon &amp; Ranum</h2>
+              <p class="serif-body" data-field="p2Body">
+                Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk menghadiri acara pernikahan kami.
+              </p>
+              <div class="divider-line"></div>
+              <p class="serif-quote" data-field="p2Quote">
+                “Two souls, one journey, celebrating love in Banyuwangi.”
+              </p>
+            </div>
+          </div>
+          <div class="gutter-shadow gutter-shadow-bottom" aria-hidden="true"></div>
+          <span class="page-num page-num-top-left">2</span>
+          <button type="button" class="edge-hit edge-hit-top" id="backToCoverBtn" aria-label="Tutup kembali ke sampul"></button>
+        </div>
+
+        <!-- BOTTOM BASE: HALAMAN 5 (3.png Bawah - terlihat saat halaman dibalik ke atas) -->
+        <div class="spread-slot spread-bottom" id="page5Slot">
+          <div class="crop-box crop-bottom">
+            <img src="assets/3.png" alt="Halaman 5 - Waktu dan Lokasi" class="img-half" draggable="false" />
+          </div>
+          <div class="page-overlay">
+            <div class="p5-content">
+              <p class="eyebrow" data-field="p5Eyebrow">WEDDING CELEBRATION</p>
+              <div class="event-grid">
+                <div class="event-item">
+                  <h3 data-field="akadTitle">Akad Nikah</h3>
+                  <p class="event-time" data-field="akadTime">08.00 – 10.00 WIB</p>
+                </div>
+                <div class="event-item">
+                  <h3 data-field="resepsiTitle">Resepsi</h3>
+                  <p class="event-time" data-field="resepsiTime">11.00 – 14.00 WIB</p>
+                </div>
+              </div>
+              <div class="venue-block">
+                <p class="venue-name" data-field="venueName">Pendopo &amp; Taman Banyuwangi</p>
+                <p class="venue-addr" data-field="venueAddr">Jl. Raya Banyuwangi, Jawa Timur, Indonesia</p>
+              </div>
+              <div class="p5-actions">
+                <a href="https://maps.google.com/?q=Banyuwangi,Indonesia" target="_blank" rel="noopener noreferrer" class="ink-btn">
+                  Buka Peta Lokasi
+                </a>
+                <button type="button" class="ink-btn ink-btn-ghost" id="reopenBtn">
+                  ↺ Ke Sampul
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="gutter-shadow gutter-shadow-top" aria-hidden="true"></div>
+          <span class="page-num page-num-bottom-right">5</span>
+        </div>
+
+        <!-- TURNING SHEET (Bagian 2 <-> Bagian 3): Front = HALAMAN 3 (2.png Bawah), Back = HALAMAN 4 (3.png Atas) -->
+        <div class="turning-sheet" id="turningSheet">
+          <div class="sheet-face sheet-front">
+            <div class="crop-box crop-bottom">
+              <img src="assets/2.png" alt="Halaman 3 - Ilustrasi Adat dan Tanggal" class="img-half" draggable="false" />
+            </div>
+            <div class="page-overlay">
+              <div class="p3-card-area">
+                <p class="card-label" data-field="cardLabel">SAVE THE DATE</p>
+                <p class="card-date" data-field="cardDate">Sabtu, 19 Desember 2026</p>
+                <p class="card-place" data-field="cardPlace">Banyuwangi, Jawa Timur</p>
+              </div>
+            </div>
+            <div class="gutter-shadow gutter-shadow-top" aria-hidden="true"></div>
+            <div class="page-sheen"></div>
+            <span class="page-num page-num-bottom-right page-num-light">3</span>
+            <button type="button" class="edge-hit edge-hit-bottom" data-action="toPart3" aria-label="Balik ke atas untuk halaman 4 dan 5">
+              <span class="corner-hint"><span class="corner-hint-label">↑ Balik</span></span>
+            </button>
+          </div>
+
+          <div class="sheet-face sheet-back">
+            <div class="crop-box crop-top">
+              <img src="assets/3.png" alt="Halaman 4 - Rangkaian Acara" class="img-half" draggable="false" />
+            </div>
+            <div class="page-overlay">
+              <div class="p4-content">
+                <p class="dark-eyebrow" data-field="p4Eyebrow">THE CEREMONY</p>
+                <h2 class="dark-serif-title" data-field="p4Title">Akad &amp; Resepsi</h2>
+                <p class="dark-serif-body" data-field="p4Body">
+                  Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu kepada kedua mempelai.
+                </p>
+              </div>
+            </div>
+            <div class="gutter-shadow gutter-shadow-bottom" aria-hidden="true"></div>
+            <div class="page-sheen"></div>
+            <span class="page-num page-num-top-left page-num-light">4</span>
+            <button type="button" class="edge-hit edge-hit-top" data-action="toPart2" aria-label="Balik ke bawah untuk halaman 2 dan 3"></button>
+          </div>
+        </div>
+
+        <!-- BAGIAN 1: COVER SHEET (Putar dulu, lalu flip ke atas untuk membuka Bagian 2!) -->
+        <div class="cover-sheet" id="coverSheet">
+          <div class="cover-rotator" id="coverRotator">
+            <div class="sheet-face cover-front">
+              <img src="assets/1.png" alt="Sampul Undangan Pernikahan Jon dan Ranum" class="img-full" draggable="false" />
+              <div class="page-sheen"></div>
+              <div class="cover-badge" id="coverBadge">
+                <span aria-hidden="true">↻</span>
+                <span>Klik untuk Memutar</span>
+              </div>
+            </div>
+            <div class="sheet-face cover-back">
+              <div class="cover-back-paper"></div>
+            </div>
+          </div>
+          <button type="button" class="edge-hit edge-hit-bottom cover-open-hit" id="openCoverBtn" aria-label="Buka sampul undangan ke atas">
+            <span class="corner-hint"><span class="corner-hint-label">↑ Buka</span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="gesture-hint" id="gestureHint">
+      Seret sampul ke atas atau klik untuk membuka undangan
+    </p>
+  </main>
+
+  <!-- Floating Controls -->
+  <nav class="controls-bar" aria-label="Navigasi Flip Book">
+    <button type="button" class="ctrl-btn" id="prevBtn" aria-label="Bagian sebelumnya" disabled>
+      <span aria-hidden="true">↑</span>
+      <span class="ctrl-label">Sebelumnya</span>
+    </button>
+
+    <div class="page-dots" role="tablist" aria-label="Pilih bagian">
+      <button type="button" class="dot-btn active" data-part="1" aria-label="Bagian 1: Sampul"><span class="dot-pill"></span></button>
+      <button type="button" class="dot-btn" data-part="2" aria-label="Bagian 2: Halaman 2 dan 3"><span class="dot-pill"></span></button>
+      <button type="button" class="dot-btn" data-part="3" aria-label="Bagian 3: Halaman 4 dan 5"><span class="dot-pill"></span></button>
+    </div>
+
+    <button type="button" class="ctrl-btn" id="nextBtn" aria-label="Bagian berikutnya">
+      <span class="ctrl-label">Berikutnya</span>
+      <span aria-hidden="true">↓</span>
+    </button>
+
+    <div class="ctrl-divider" aria-hidden="true"></div>
+
+    <button type="button" class="icon-btn" id="soundBtn" aria-pressed="true" title="Suara membalik kertas">
+      <span id="soundIcon" aria-hidden="true">🔊</span>
+    </button>
+
+    <button type="button" class="icon-btn" id="editBtn" aria-expanded="false" title="Ubah teks undangan">
+      <span aria-hidden="true">✎</span>
+    </button>
+  </nav>
+
+  <!-- Customize Drawer -->
+  <aside class="editor-drawer" id="editorDrawer" aria-hidden="true">
+    <div class="drawer-header">
+      <h3>Kustomisasi Teks Undangan</h3>
+      <button type="button" class="close-drawer" id="closeDrawer" aria-label="Tutup panel">✕</button>
+    </div>
+    <div class="drawer-body">
+      <label class="toggle-row">
+        <input type="checkbox" id="rawImageToggle" />
+        <span>Mode Gambar Polos (sembunyikan teks overlay)</span>
+      </label>
+
+      <div class="form-group">
+        <label for="inP2Title">Judul Halaman 2</label>
+        <input type="text" id="inP2Title" data-target="p2Title" />
+      </div>
+      <div class="form-group">
+        <label for="inP2Body">Sambutan Undangan (Halaman 2)</label>
+        <textarea id="inP2Body" rows="3" data-target="p2Body"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="inCardDate">Tanggal Acara (Kartu Vintage Halaman 3)</label>
+        <input type="text" id="inCardDate" data-target="cardDate" />
+      </div>
+      <div class="form-group">
+        <label for="inP4Body">Pesan Halaman 4</label>
+        <textarea id="inP4Body" rows="3" data-target="p4Body"></textarea>
+      </div>
+      <div class="form-group">
+        <label for="inAkadTime">Waktu Akad Nikah (Halaman 5)</label>
+        <input type="text" id="inAkadTime" data-target="akadTime" />
+      </div>
+      <div class="form-group">
+        <label for="inResepsiTime">Waktu Resepsi (Halaman 5)</label>
+        <input type="text" id="inResepsiTime" data-target="resepsiTime" />
+      </div>
+      <div class="form-group">
+        <label for="inVenueName">Nama Tempat (Halaman 5)</label>
+        <input type="text" id="inVenueName" data-target="venueName" />
+      </div>
+      <div class="form-group">
+        <label for="inVenueAddr">Alamat Lokasi (Halaman 5)</label>
+        <input type="text" id="inVenueAddr" data-target="venueAddr" />
+      </div>
+      <button type="button" class="reset-btn" id="resetTextBtn">Reset ke Default</button>
+    </div>
+  </aside>
+
+  <script src="app.js"></script>
+</body>
+</html>
